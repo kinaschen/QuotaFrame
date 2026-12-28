@@ -43,6 +43,14 @@ class TargetRegistryTests(unittest.TestCase):
                 "ws_epaper_397_full.bin",
                 "waveshare-esp32-s3-epaper-397",
             ),
+            "waveshare_epaper_154_v2": (
+                "Waveshare ePaper 1.54 V2",
+                "firmware/targets/waveshare_epaper_154_v2",
+                "6.1",
+                "ws_epaper_154_v2.bin",
+                "ws_epaper_154_v2_full.bin",
+                "waveshare-esp32-s3-epaper-154-v2",
+            ),
             "esp_mosaico": (
                 "ESP-Mosaico",
                 "firmware/targets/esp_mosaico",
@@ -75,6 +83,7 @@ class TargetRegistryTests(unittest.TestCase):
                 "m5sticks3": 9,
                 "waveshare_amoled_216": 9,
                 "waveshare_epaper_397": 9,
+                "waveshare_epaper_154_v2": 9,
                 "esp_mosaico": 32,
                 "waveshare_rlcd_42": 9,
                 "mindreset_read_pico": 9,

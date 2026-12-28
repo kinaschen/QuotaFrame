@@ -94,6 +94,18 @@ TARGETS: tuple[TargetDefinition, ...] = (
         ),
     ),
     TargetDefinition(
+        id="waveshare_epaper_154_v2",
+        label="Waveshare ePaper 1.54 V2",
+        firmware_project="firmware/targets/waveshare_epaper_154_v2",
+        idf_version="6.1",
+        ota_image="ws_epaper_154_v2.bin",
+        full_image="ws_epaper_154_v2_full.bin",
+        release_stem="waveshare-esp32-s3-epaper-154-v2",
+        image_chip_id=9,
+        ota_partition_bytes=3 * 1024 * 1024,
+        test_apps=("firmware/targets/waveshare_epaper_154_v2/test_apps/logic",),
+    ),
+    TargetDefinition(
         id="esp_mosaico",
         label="ESP-Mosaico",
         firmware_project="firmware/targets/esp_mosaico",

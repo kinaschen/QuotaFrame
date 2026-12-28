@@ -267,6 +267,12 @@ For ESP Component Registry entries, `Registry license` is the API value for the 
 - License: not declared. The repository has no license file and the source files carry no license header at this commit; redistribution terms are unconfirmed.
 - Local copy and modifications: `firmware/targets/waveshare_epaper_397/main/vendor/` (see `UPSTREAM.md`)
 
+## Waveshare ESP32-S3-ePaper-1.54 V2 waveform tables
+
+- Source: [Waveshare EPD_1in54_V2.c](https://github.com/waveshareteam/e-Paper/blob/d28b3c4cfc78eef1c6cd6e6e3013654e449d2864/RaspberryPi_JetsonNano/c/lib/e-Paper/EPD_1in54_V2.c).
+- License: upstream permissive permission and warranty notice, preserved in `firmware/targets/waveshare_epaper_154_v2/main/vendor/waveforms.hpp`.
+- Board reference and local integration: [UPSTREAM.md](firmware/targets/waveshare_epaper_154_v2/main/vendor/UPSTREAM.md).
+
 ## Waveshare RLCD 4.2 display and audio register configurations
 
 - ST7305 reference source: [Waveshare factory driver](https://github.com/waveshareteam/ESP32-S3-RLCD-4.2/blob/eb1f63427d735a22b9c30e22fa63ebddae1834d3/02_Example/ESP-IDF/10_FactoryProgram/components/port_bsp/display_bsp.cpp); the original import revision was not recorded.

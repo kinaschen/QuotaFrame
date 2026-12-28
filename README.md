@@ -36,6 +36,8 @@ The data source handles account sign-in and usage retrieval. Bridge sends only u
 
 All devices support Codex / Claude usage display, retain the last usage data when disconnected, and support firmware updates over Bluetooth. See the [device guide](docs/devices.md) for a full feature comparison and control shortcuts.
 
+A development target for [Waveshare ePaper 1.54 V2](firmware/targets/waveshare_epaper_154_v2/README.md) builds successfully; hardware verification is pending.
+
 <p align="center">
   <img src="docs/images/mosaico-and-waveshare.webp" alt="ESP-Mosaico (front) and Waveshare AMOLED 2.16 (back) displaying Codex and Claude usage overviews" width="320">
 </p>

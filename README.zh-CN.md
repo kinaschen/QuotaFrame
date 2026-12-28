@@ -36,6 +36,8 @@ flowchart LR
 
 所有设备均支持 Codex / Claude 用量显示、断连保留最后用量与蓝牙固件更新。完整功能对照及快捷操作见[设备说明](docs/devices.md)。
 
+[Waveshare ePaper 1.54 V2](firmware/targets/waveshare_epaper_154_v2/README.md) 已新增开发目标，完成构建验证，实机验收待完成。
+
 <p align="center">
   <img src="docs/images/mosaico-and-waveshare.webp" alt="ESP-Mosaico（前）与 Waveshare AMOLED 2.16（后）显示 Codex 和 Claude 用量总览" width="320">
 </p>
