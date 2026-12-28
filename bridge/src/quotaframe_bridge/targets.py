@@ -102,7 +102,7 @@ TARGETS: tuple[TargetDefinition, ...] = (
         full_image="ws_epaper_154_v2_full.bin",
         release_stem="waveshare-esp32-s3-epaper-154-v2",
         image_chip_id=9,
-        ota_partition_bytes=3 * 1024 * 1024,
+        ota_partition_bytes=0x1F0000,
         test_apps=("firmware/targets/waveshare_epaper_154_v2/test_apps/logic",),
     ),
     TargetDefinition(

@@ -41,7 +41,7 @@ Folder Push 本地快照原因见 [UPSTREAM.md](components/esp_desktop_buddy_fol
 | MindReset Read Pico | 已维护 | 自绘帧缓冲、epdiy 驱动、触屏与三枚电容键 |
 | ESP32-S3-ePaper-1.54 V2 | 开发中，触控版已初步实测 | 200×200 黑白帧缓冲、独立刷新任务、可选 FT6336 触控与 BOOT / PWR 按键 |
 
-1.54 V2 的构建与操作说明见[目标 README](targets/waveshare_epaper_154_v2/README.md)。同一镜像面向 8 MB Flash / 8 MB PSRAM 的无触控 V2 和 Touch-ePaper-1.54，启动时检测触控；触控版已初步验证显示、BLE 用量、时钟、温湿度与触控，其余验收范围见目标说明；尚未接入 Web 烧录器。
+1.54 V2 的构建与操作说明见[目标 README](targets/waveshare_epaper_154_v2/README.md)。固件统一使用前 4 MB Flash。同一镜像面向 8 MB Flash / 8 MB PSRAM 的无触控 V2 和 Touch-ePaper-1.54，启动时检测触控；触控版已初步验证显示、BLE 用量、时钟、温湿度与触控，其余验收范围见目标说明；尚未接入 Web 烧录器。
 
 各目标的实机验收范围见 [verification.md](../docs/verification.md)。
 

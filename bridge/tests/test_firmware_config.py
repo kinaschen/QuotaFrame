@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import csv
 import re
 import unittest
 from pathlib import Path
@@ -25,6 +26,25 @@ def parse_defaults(path: Path) -> dict[str, str]:
 
 
 class FirmwareConfigurationTests(unittest.TestCase):
+    def test_epaper_154_ota_limits_match_flash_layout(self) -> None:
+        target = TARGETS_BY_ID["waveshare_epaper_154_v2"]
+        project = ROOT / target.firmware_project
+        config = parse_defaults(project / "sdkconfig.defaults")
+        self.assertEqual(config["CONFIG_ESPTOOLPY_FLASHSIZE_4MB"], "y")
+        self.assertEqual(
+            int(config["CONFIG_ESP_DESKTOP_BUDDY_FOLDER_PUSH_MAX_TRANSFER_BYTES"]),
+            target.ota_transfer_bytes,
+        )
+        with (project / "partitions.csv").open(encoding="utf-8", newline="") as file:
+            slots = {
+                row[2]: (int(row[3], 0), int(row[4], 0))
+                for row in csv.reader(file, skipinitialspace=True)
+                if row and row[0] and not row[0].startswith("#") and row[1] == "app"
+            }
+        self.assertEqual(slots["ota_0"], (0x20000, target.ota_partition_bytes))
+        self.assertEqual(slots["ota_1"], (0x210000, target.ota_partition_bytes))
+        self.assertEqual(sum(slots["ota_1"]), 4 * 1024 * 1024)
+
     def test_target_memory_and_nimble_roles_are_pinned(self) -> None:
         config = parse_defaults(M5_PROJECT / "sdkconfig.defaults")
 

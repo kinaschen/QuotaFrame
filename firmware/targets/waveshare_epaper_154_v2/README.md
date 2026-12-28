@@ -42,23 +42,20 @@ Host checks require a native C/C++ compiler; they use the ESP-IDF checkout's Uni
 sources. Building the test app does not execute its tests on a device.
 Flashing, erasing storage and publishing require separate authorization.
 
-## Waveshare Hub image for ESP32-S3-Touch-ePaper-1.54
+## Flash layout and migration
 
-The default build uses 8 MB. For the touch board, the Hub profile uses the
-first 4 MB of flash. Keep the two build directories separate. From the
-repository root, run:
+The standard build uses the first 4 MB of the board's 8 MB flash. Use
+`build/ws_epaper_154_v2_full.bin` for a full flash at offset zero, including
+Waveshare Hub installation on ESP32-S3-Touch-ePaper-1.54. The former 4 MB
+Hub layout is unchanged. When migrating from the 8 MB layout, flash the full
+image because application-only OTA cannot replace the partition table.
+The Hub web flasher erases saved settings and Bluetooth bonds.
 
-```text
-eim run "idf.py -C firmware/targets/waveshare_epaper_154_v2 -B build-hub -D QUOTAFRAME_HUB_4MB=ON build" v6.1
-eim run "idf.py -C firmware/targets/waveshare_epaper_154_v2 -B build-hub -D QUOTAFRAME_HUB_4MB=ON merge-bin -o ws_epaper_154_v2_hub_full.bin" v6.1
-```
+For an existing 8 MB build, back up and move the generated `sdkconfig` out
+of the target directory before building so ESP-IDF applies the new defaults.
 
-Use the merged image in `build-hub/` for a full flash at offset zero.
-The Hub layout places OTA metadata at 0x10000, before two 0x1f0000-byte
-application slots at 0x20000 and 0x210000. This avoids padding the image
-through both slots. Switching layouts requires a full image, since an
-application-only OTA cannot replace the partition table. The Hub web
-flasher erases saved settings and Bluetooth bonds.
+OTA metadata starts at 0x10000, before two 0x1f0000-byte application slots
+at 0x20000 and 0x210000. This avoids padding the image through both slots.
 
 The 4 MB layout booted on a touch board with existing settings preserved.
 Encrypted reconnection, full and partial refresh, and touch operation were
@@ -219,8 +216,8 @@ Advertising: `QF-WS-E154V2-` plus the final two Bluetooth MAC bytes.
 Status target: `waveshare_epaper_154_v2`; OTA project: `ws_epaper_154_v2`.
 The Bridge reuses its existing discovery, secure pairing and `usage.v1` protocol.
 
-The 8 MB layout has two 3 MB OTA slots and rollback enabled. The Folder Push
-transfer limit is 3 MB plus 512 bytes for the manifest. OTA reuses the shared
+Rollback is enabled. The Folder Push transfer limit is one OTA slot plus
+512 bytes for the manifest. OTA reuses the shared
 image identity/SHA-256 validation and physical-confirmation flow. No OTA power gate
 is registered because the board cannot distinguish USB power from battery power.
 The first image is marked valid only after a display refresh succeeds and BLE is ready.
