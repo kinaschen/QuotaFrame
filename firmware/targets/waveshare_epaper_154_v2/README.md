@@ -42,6 +42,28 @@ Host checks require a native C/C++ compiler; they use the ESP-IDF checkout's Uni
 sources. Building the test app does not execute its tests on a device.
 Flashing, erasing storage and publishing require separate authorization.
 
+## Waveshare Hub image for ESP32-S3-Touch-ePaper-1.54
+
+The default build uses 8 MB. For the touch board, the Hub profile uses the
+first 4 MB of flash. Keep the two build directories separate. From the
+repository root, run:
+
+```text
+eim run "idf.py -C firmware/targets/waveshare_epaper_154_v2 -B build-hub -D QUOTAFRAME_HUB_4MB=ON build" v6.1
+eim run "idf.py -C firmware/targets/waveshare_epaper_154_v2 -B build-hub -D QUOTAFRAME_HUB_4MB=ON merge-bin -o ws_epaper_154_v2_hub_full.bin" v6.1
+```
+
+Use the merged image in `build-hub/` for a full flash at offset zero.
+The Hub layout places OTA metadata at 0x10000, before two 0x1f0000-byte
+application slots at 0x20000 and 0x210000. This avoids padding the image
+through both slots. Switching layouts requires a full image, since an
+application-only OTA cannot replace the partition table. The Hub web
+flasher erases saved settings and Bluetooth bonds.
+
+The 4 MB layout booted on a touch board with existing settings preserved.
+Encrypted reconnection, full and partial refresh, and touch operation were
+verified. First boot after a full erase and OTA rollback remain unverified.
+
 ## Pages and controls
 
 The usage-page ring is Overview -> first provider -> second provider -> Overview.
